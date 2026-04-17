@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W3/Bilateral Mapping 2026 — P/A Guide</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.6; color: #2c2c2a; background: #f8f7f4; }
+  .page { max-width: 820px; margin: 0 auto; padding: 40px 24px 64px; }
+
+  /* Header */
+  .header { margin-bottom: 28px; }
+  .header h1 { font-size: 22px; font-weight: 600; color: #0f6e56; margin-bottom: 4px; }
+  .header p { font-size: 13px; color: #73726c; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 8px; margin-bottom: 24px; border-bottom: 1.5px solid #d3d1c7; padding-bottom: 0; }
+  .tab { padding: 8px 20px; font-size: 13.5px; font-weight: 500; cursor: pointer; border: none; background: none; color: #73726c; border-bottom: 2.5px solid transparent; margin-bottom: -1.5px; transition: color .15s, border-color .15s; }
+  .tab:hover { color: #2c2c2a; }
+  .tab.active { color: #0f6e56; border-bottom-color: #0f6e56; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 6px; bottom: 6px; width: 1.5px; background: #d3d1c7; }
+  .tl-item { position: relative; margin-bottom: 24px; }
+  .tl-dot { position: absolute; left: -27px; top: 5px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #b4b2a9; background: #f8f7f4; }
+  .tl-dot.done { background: #185fa5; border-color: #185fa5; }
+  .tl-dot.now { background: #3b6d11; border-color: #3b6d11; box-shadow: 0 0 0 4px rgba(99,153,34,.15); }
+  .tl-dot.pending { background: #f8f7f4; border-color: #b4b2a9; }
+  .tl-date { font-size: 11px; font-weight: 600; color: #73726c; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+  .tl-title { font-size: 14.5px; font-weight: 600; color: #2c2c2a; margin-bottom: 4px; }
+  .tl-desc { font-size: 13px; color: #5f5e5a; line-height: 1.6; margin-bottom: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 20px; }
+  .tag-pa     { background: #e6f1fb; color: #185fa5; }
+  .tag-centre { background: #eaf3de; color: #3b6d11; }
+  .tag-both   { background: #faeeda; color: #854f0b; }
+  .tag-gst    { background: #eeedfe; color: #3c3489; }
+
+  /* Legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+  .leg { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #73726c; }
+  .leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  /* FAQ */
+  .faq-group { margin-bottom: 28px; }
+  .faq-group-title { font-size: 10.5px; font-weight: 700; color: #73726c; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px solid #d3d1c7; }
+  .faq-item { border: 1px solid #d3d1c7; border-radius: 8px; margin-bottom: 6px; overflow: hidden; }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; background: none; border: none; cursor: pointer; font-size: 13.5px; font-weight: 600; color: #2c2c2a; text-align: left; }
+  .faq-q:hover { background: #f1efe8; }
+  .faq-chevron { font-size: 16px; color: #b4b2a9; transition: transform .2s; flex-shrink: 0; line-height: 1; }
+  .faq-item.open .faq-chevron { transform: rotate(90deg); }
+  .faq-a { display: none; padding: 0 14px 12px 14px; font-size: 13px; color: #5f5e5a; line-height: 1.65; }
+  .faq-a strong { color: #2c2c2a; font-weight: 600; }
+  .faq-item.open .faq-a { display: block; }
+
+  /* Footer */
+  .footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid #d3d1c7; font-size: 12px; color: #888780; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <h1>W3/bilateral project mapping 2026</h1>
+    <p>Guide for Programmes &amp; Accelerators &nbsp;·&nbsp; Based on AWG meeting, 16 April 2026 &nbsp;·&nbsp; Contact: <a href="mailto:performanceandresults@cgiar.org" style="color:#0f6e56">performanceandresults@cgiar.org</a></p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('timeline', this)">Timeline</button>
+    <button class="tab" onclick="switchTab('faq', this)">FAQ</button>
+  </div>
+
+  <!-- TIMELINE -->
+  <div id="timeline" class="section active">
+    <div class="legend">
+      <div class="leg"><div class="leg-dot" style="background:#185fa5"></div> Completed</div>
+      <div class="leg"><div class="leg-dot" style="background:#3b6d11;box-shadow:0 0 0 3px rgba(99,153,34,.2)"></div> Now / this week</div>
+      <div class="leg"><div class="leg-dot" style="background:#f8f7f4;border:2px solid #b4b2a9"></div> Upcoming</div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <div class="tl-date">Feb – Mar 2026</div>
+        <div class="tl-title">AWG reconstituted · survey · GST briefing</div>
+        <div class="tl-desc">Lessons-learnt survey completed and results shared. Draft recommendations submitted to the GST Portfolio Coherence Working Group. Process and module design underway.</div>
+        <div class="tags"><span class="tag tag-both">All parties</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot done"></div>
+        <div class="tl-date">7 April 2026</div>
+        <div class="tl-title">AWG inputs delivered to GST</div>
+        <div class="tl-desc">Full set of recommendations and decision points submitted — covering mapping rules, dependencies, projected benefits integration, and PORB linkage.</div>
+        <div class="tags"><span class="tag tag-both">All parties</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot now"></div>
+        <div class="tl-date">17 April 2026 — NOW</div>
+        <div class="tl-title">P/As: test the signalling module</div>
+        <div class="tl-desc">Programmes and Accelerators receive access to the signalling module for one week of testing. Skilling for Impact (Justin &amp; Masood) have already piloted. Use the built-in feedback form to flag issues directly — no need to email.</div>
+        <div class="tags"><span class="tag tag-pa">P/A action</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-date">~24 April 2026</div>
+        <div class="tl-title">GST decisions circulated</div>
+        <div class="tl-desc">Following the in-person GST retreat, decisions issued on: largest-to-smallest vs. centre-selects, non-portfolio project inclusion, projected benefits integration, and PORB/KPI linkages.</div>
+        <div class="tags"><span class="tag tag-gst">GST decision</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-date">22 April 2026</div>
+        <div class="tl-title">P/As: signalling module goes live</div>
+        <div class="tl-desc">Full access granted. Each P/A sees their list of currently mapped projects with budget, timeline, and 2025 results count. For each project, signal: keep as-is, increase %, decrease %, or remove. Any change requires a short justification via the chat function.</div>
+        <div class="tags"><span class="tag tag-pa">P/A action</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-date">28 April 2026</div>
+        <div class="tl-title">AWG meeting: mapping module update</div>
+        <div class="tl-desc">Working group check-in on module progress. AM and PM sessions available.</div>
+        <div class="tags"><span class="tag tag-both">All parties</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-date">End of April 2026</div>
+        <div class="tl-title">Deadline: P/As complete signalling · Centres complete Anaplan validation</div>
+        <div class="tl-desc">P/As must have submitted their signal on all existing mapped projects by 30 April. Centres also complete their Anaplan data validation by the same date — only two centres have done so as of 16 April.</div>
+        <div class="tags"><span class="tag tag-pa">P/A action</span><span class="tag tag-centre">Centre action</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-date">7 May 2026</div>
+        <div class="tl-title">AWG meeting: mapping progress</div>
+        <div class="tl-desc">AM and PM check-in sessions ahead of full module launch.</div>
+        <div class="tags"><span class="tag tag-both">All parties</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-date">15 May 2026</div>
+        <div class="tl-title">Full mapping module goes live</div>
+        <div class="tl-desc">Complete platform launches: P/A signals pre-loaded, cleaned Anaplan data for all active projects, new projects added, and mapping criteria (complementarity, strategic synergy) embedded in the workflow.</div>
+        <div class="tags"><span class="tag tag-both">All parties</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-date">15 – 30 May 2026</div>
+        <div class="tl-title">Centres complete mapping</div>
+        <div class="tl-desc">Centres respond to P/A signals on existing projects and map new projects. They can accept signals or counter-propose. The built-in chat enables direct dialogue between centres and P/As within the tool, with a full audit trail.</div>
+        <div class="tags"><span class="tag tag-centre">Centre action</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-date">1 – 12 June 2026</div>
+        <div class="tl-title">P/As respond and negotiate on new projects</div>
+        <div class="tl-desc">P/As review centre-proposed mappings for new projects. Accept, or enter negotiation via the built-in chat. Unresolved disagreements escalate via GST.</div>
+        <div class="tags"><span class="tag tag-pa">P/A action</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-date">15 – 26 June 2026</div>
+        <div class="tl-title">Mopping up and final close</div>
+        <div class="tl-desc">Final resolution of outstanding cases. Updated project list appended to PORBs (no major rework — just a list swap). Completed mapping informs centre delegate assignments in July.</div>
+        <div class="tags"><span class="tag tag-both">All parties</span></div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot pending"></div>
+        <div class="tl-date">Q3 2026 onwards</div>
+        <div class="tl-title">Causal alignment, KPIs, further dependencies</div>
+        <div class="tl-desc">Pending GST decisions: integration of W3/bilat mapping into the projected benefits exercise, planned deliverable (KPI) collection per project, and causal linkage mechanics. No Q2 action expected on these items.</div>
+        <div class="tags"><span class="tag tag-gst">GST decision</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div id="faq" class="section">
+
+    <div class="faq-group">
+      <div class="faq-group-title">What we are doing and why</div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is the overall objective of this exercise? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">By end of June 2026, deliver an <strong>updated mapping of W3/bilateral projects to Programmes and Accelerators, covering 90% of each centre's portfolio by dollar value</strong>. The exercise has two parts: (1) reviewing and confirming or adjusting last year's existing mappings, and (2) mapping new projects not included before. The completed mapping directly informs centre delegate assignments in July and 2026 technical reporting.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Why does the coverage threshold increase from 80% to 90%? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">The jump from 80% to 90% by value sounds modest but likely <strong>doubles the number of projects involved</strong> — from roughly 25% of projects at 80% to an estimated 50% at 90% (going largest to smallest). This is because of the long tail of smaller projects. More W3/bilat activity therefore becomes visible to P/As for planning and reporting purposes.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What will the mapping data actually be used for? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">Two uses are confirmed: <strong>(1) centre delegate assignments</strong> (July 2026) and <strong>(2) 2026 technical reporting content</strong> — what you map this year directly shapes what centres report against your programme. Additional uses pending GST decision include: integration into the projected benefits exercise, optional planned deliverable (KPI) collection per project, and potentially informing critical capabilities fund allocation. PORBs will simply have an updated project list appended — no major rework.</div>
+      </div>
+    </div>
+
+    <div class="faq-group">
+      <div class="faq-group-title">P/A role in the signalling process</div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What exactly is the "signal" P/As are asked to provide? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">For each project currently mapped to your programme or accelerator, you choose one of four options: <strong>keep as-is, increase the mapping %, decrease the mapping %, or remove</strong>. Any change requires a short justification entered via the tool's chat function. The signal is meant to reflect what you learned through your Reflect / Adaptive Management process. Deadline: end of April.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Is this P/A-led or still centre-led? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">It remains <strong>centre-led</strong>. The P/A signal is exactly that — a signal, not a decision. Centres receive your input and then decide whether to accept, reject, or counter-propose. If a centre disagrees with your signal, they are entirely within their rights to map differently. The signalling step gives centres useful context from your Reflect process; it does not override their agency. In practice, major disagreements have been rare.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can a P/A suggest increasing the mapping percentage for a project? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">Yes, the tool allows it. However, keep in mind that <strong>centres make the final call</strong>. They may have internal reasons — alignment with other P/As, resourcing constraints, PI workload during cropping season — that mean they don't accept an increase. The tool records the preference and the centre responds. Use the chat function to explain your reasoning if you think it will help the centre's decision.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What information will I see for each project in the signalling module? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">Each project entry shows: <strong>project title, timeline (start/end dates), total budget</strong>, and a number indicating how many results were reported in 2025. Projects that ended in 2025 are greyed out but still listed — the recommendation is to signal on all of them regardless of end date. A link to the Power BI dashboard lets you drill into the specific results reported per project before deciding.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">When do P/As respond to new project mappings proposed by centres? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">New project mappings go through the <strong>full mapping module</strong>, which goes live 15 May. Centres complete their mapping (existing + new) by end of May. P/As then have 1–12 June to review and either accept or enter negotiation via the tool's chat function. Unresolved disagreements escalate via GST.</div>
+      </div>
+    </div>
+
+    <div class="faq-group">
+      <div class="faq-group-title">Project data and eligibility</div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Which projects are included in this round of mapping? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">Only <strong>active projects as of the November–December 2025 Anaplan extract</strong>. Projects must be signed and underway — proposals (even highly likely ones) are excluded. Projects that started in 2026 after that extract will not be included this cycle and will come into the next round. This cut-off provides a clean, financially validated baseline for all parties.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can centres choose which projects to include, or is it strictly largest to smallest? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">This is <strong>pending GST decision</strong> (expected ~24 April). Smaller centres have requested the flexibility to select which projects to include within the 90% threshold, rather than being forced into a purely largest-to-smallest list. The AWG recommendation is to allow this flexibility, recognising that it increases transaction costs but improves representativeness for centres with smaller W3/bilat portfolios.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What about "non-portfolio" projects — are they included? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">Definition and rules for non-portfolio projects (those flagged as such in Anaplan — e.g. CSP, infrastructure, non-SRF projects) are <strong>being finalised by end of April</strong>. Whether they count toward the 90% threshold or are excluded entirely is still being confirmed. A guidance note will be circulated by PPU once the definition is agreed.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What is the project summary field and does my team need to provide it? <span class="faq-chevron">›</span></button>
+        <div class="faq-a"><strong>No — this is a centre responsibility.</strong> Anaplan does not contain narrative project descriptions. For existing mapped projects the description already exists in the system. For new projects, centres must provide a <strong>100–150 word description</strong> directly in the mapping module — this is what enables P/As to understand what a project is actually about before accepting or rejecting a mapping.</div>
+      </div>
+    </div>
+
+    <div class="faq-group">
+      <div class="faq-group-title">The new mapping module</div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What's different about the module compared to last year's Excel process? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">Key improvements: <strong>(1) data comes directly from Anaplan</strong> — read-only, financially validated, no more unverified totals or proposals in the list; <strong>(2) full year-to-year tracking</strong> of mapping changes; <strong>(3) built-in chat per project</strong> for negotiation between P/As and centres, with an auditable record; <strong>(4) integrated with PRMS</strong> — no more manual data transfers; <strong>(5) KPI capture</strong> per project possible if approved by GST. The module is being built in two parts: a simpler signalling interface (April) and a full platform (May).</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How do I access the signalling module? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">Credentials will be provided directly to P/A delegates by the PPU/PRMS team. The <strong>test version goes out 17 April</strong>, the <strong>live version 22 April</strong>. The module is at: <strong>cgiar-program-center-project-mapping.fly.dev</strong>. Use the embedded feedback form within the tool to flag issues — no need to send a separate email. The P/A contact on the tool side is Elvin (ICARDA).</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What if a centre and P/A can't agree on a mapping? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">The module has a <strong>built-in chat function for each mapping</strong>, creating an auditable negotiation trail. If dialogue through the tool doesn't resolve the disagreement, the case <strong>escalates to the GST</strong>. In practice this has been rare — one centre reported a single disagreement last year that was resolved with a short email exchange.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Will this become more dynamic in future years? <span class="faq-chevron">›</span></button>
+        <div class="faq-a">Yes — the intent is to move toward a <strong>more real-time mapping process from 2027 onwards</strong>. Once Anaplan-to-module data flows are seamless, a newly validated project could trigger an automatic workflow prompting the centre to map it within a set timeframe, with the P/A responding promptly. This year's module is V1: the priority was getting off Excel and establishing a clean, traceable process.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    Generated from AWG meeting transcripts and presentation deck, 16 April 2026 &nbsp;·&nbsp; CGIAR Office of the Chief Scientist — Portfolio Performance Unit
+  </div>
+
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function toggleFaq(btn) {
+  var item = btn.closest('.faq-item');
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(el) { el.classList.remove('open'); });
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>
